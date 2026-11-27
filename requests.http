@@ -1,0 +1,65 @@
+### Requisições de exemplo (VS Code com REST Client, Rider ou Visual Studio)
+@host = http://localhost:5080
+
+### Cadastrar livros
+POST {{host}}/api/livros
+Content-Type: application/json
+
+{ "titulo": "Clean Code", "autor": "Robert C. Martin", "isbn": "9780132350884", "anoPublicacao": 2008, "exemplaresTotal": 2 }
+
+###
+POST {{host}}/api/livros
+Content-Type: application/json
+
+{ "titulo": "Clean Architecture", "autor": "Robert C. Martin", "isbn": "9780134494166", "anoPublicacao": 2017, "exemplaresTotal": 1 }
+
+### Cadastrar usuários
+POST {{host}}/api/usuarios
+Content-Type: application/json
+
+{ "tipo": "Aluno", "nome": "Maria Souza", "email": "maria@fiap.com.br", "rm": "RM100001" }
+
+###
+POST {{host}}/api/usuarios
+Content-Type: application/json
+
+{ "tipo": "Professor", "nome": "Carlos Lima", "email": "carlos@fiap.com.br", "departamento": "Engenharia de Software" }
+
+### Registrar empréstimo (usuário 1, livro 1) -> 201
+POST {{host}}/api/emprestimos
+Content-Type: application/json
+
+{ "usuarioId": 1, "livroId": 1 }
+
+### Usuário inexistente -> 404
+POST {{host}}/api/emprestimos
+Content-Type: application/json
+
+{ "usuarioId": 999, "livroId": 1 }
+
+### Devolver empréstimo 1 -> 200
+PUT {{host}}/api/emprestimos/1/devolucao
+
+### CRUD de livros
+GET {{host}}/api/livros
+
+###
+GET {{host}}/api/livros/1
+
+###
+PUT {{host}}/api/livros/1
+Content-Type: application/json
+
+{ "titulo": "Clean Code (2ª tiragem)", "autor": "Robert C. Martin", "isbn": "9780132350884", "anoPublicacao": 2008, "exemplaresTotal": 3 }
+
+###
+DELETE {{host}}/api/livros/2
+
+### Consultas LINQ
+GET {{host}}/api/livros/disponiveis?autor=Martin
+
+###
+GET {{host}}/api/livros/mais-emprestados
+
+###
+GET {{host}}/api/usuarios/em-atraso
